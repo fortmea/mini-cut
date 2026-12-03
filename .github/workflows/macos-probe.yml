@@ -1,0 +1,33 @@
+name: macOS runner probe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ '.github/workflows/macos-probe.yml' ]
+
+jobs:
+  probe-13:
+    runs-on: macos-13
+    steps:
+      - run: echo "macos-13 OK"; sw_vers; uname -m
+
+  probe-14:
+    runs-on: macos-14
+    steps:
+      - run: echo "macos-14 OK"; sw_vers; uname -m
+
+  probe-15:
+    runs-on: macos-15
+    steps:
+      - run: echo "macos-15 OK"; sw_vers; uname -m
+
+  probe-latest:
+    runs-on: macos-latest
+    steps:
+      - run: echo "macos-latest OK"; sw_vers; uname -m
+
+  probe-13-intel:
+    runs-on: macos-13-large
+    steps:
+      - run: echo "macos-13-large OK"; sw_vers; uname -m
